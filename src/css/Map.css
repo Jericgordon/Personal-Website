@@ -1,17 +1,11 @@
 .map {
   position: relative;
-  margin: 0px;
-  padding: 0px;
-  min-height: 5083px;
   width: 100vw;
 }
 
 .map-background {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
   width: 100%;
-  z-index: auto;
   height: auto;
 }
 

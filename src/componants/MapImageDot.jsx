@@ -6,12 +6,6 @@ attatched to it
 */
 export default function MapImageDot({ X, Y, onClick, url, openID,percent }) {
   const [visible, setVisible] = useState(() => false);
-  //console.log(X,Y,url);
-  const dotStyle = {
-    postition: "Absolute",
-    cx: X,
-    cy: Y,
-  };
 
   useEffect(() => {
     setVisible(url === openID);
@@ -40,12 +34,13 @@ export default function MapImageDot({ X, Y, onClick, url, openID,percent }) {
 
   return (
     <>
-      <circle className="Dot" style={dotStyle} onClick={onClick} />
-        <foreignObject>
-          <img  style={(visible) ? {visibility:"visible",...pictureStyleVis} : {visibility:"hidden",...pictureStyleVis}} src={url} className="photos"></img>     
-        </foreignObject>
-
-      
+      <div 
+        className="map-dot" 
+        style={{
+        left: `50%`,
+        top: `${percent}%`
+      }} 
+      onClick={onClick} />
     </>
   );
 }

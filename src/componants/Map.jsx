@@ -51,18 +51,19 @@ export default function Map({
     //709.549 3355.049"
     <div className="map">
       <img ref={mapImg} className="map-background" src={map}></img>
+      {mapDots.map((dot) => (
+        <MapImageDot
+          openID={openPic}
+          key={dot.url}
+          percent={dot.percent}
+          X={dot.X}
+          Y={dot.Y}
+          url={dot.url}
+          onClick={() => onClickHandlerDots(dot.url)}
+        />
+      ))}
       <svg className="svg-container" viewBox={`0 0 ${700.549 * scale} ${3652.86 * scale}`}>
-        {mapDots.map((dot) => (
-          <MapImageDot
-            openID={openPic}
-            key={dot.url}
-            percent={dot.percent}
-            X={dot.X}
-            Y={dot.Y}
-            url={dot.url}
-            onClick={() => onClickHandlerDots(dot.url)}
-          />
-        ))}
+
         <path
           className="map-path"
           ref={trail}

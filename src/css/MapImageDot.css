@@ -7,29 +7,18 @@
   object-fit: contain;
 }
 
-.Dot {
+.map-dot {
   position: absolute;
-  fill: green;
+  background-color: green;
   border: 1px solid black;
-  transform: translate(-36px, -20px);
+  border-radius: 50%;
   z-index: 4;
-  transition: r 0.2s ease;
-  r:3;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
 }
 
-circle {
-    r:4px;
-}
-
-circle:hover {
-    r: 6px;
-}
-
-foreignObject {
-  overflow: visible;
-  display: inline-flex;
-  width: 1px;
-  height: 1px;
-  z-index: 3;
-  border: 2px solid grey;
+.map-dot:hover {
+  transition: 0.2s ease;
+  transform: translate(-50%, -50%) scale(2);
 }
