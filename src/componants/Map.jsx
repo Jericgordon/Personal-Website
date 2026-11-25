@@ -49,31 +49,33 @@ export default function Map({
   const scale = 0.908;
   return (
     //709.549 3355.049"
-    <div className="map">
-      <img ref={mapImg} className="map-background" src={map}></img>
-      {mapDots.map((dot) => (
-        <MapImageDot
-          openID={openPic}
-          key={dot.url}
-          percent={dot.percent}
-          X={dot.X}
-          Y={dot.Y}
-          url={dot.url}
-          onClick={() => onClickHandlerDots(dot.url)}
-        />
-      ))}
-      <svg className="svg-container" viewBox={`0 0 ${700.549 * scale} ${3652.86 * scale}`}>
+    <div className="map-padding">
+      <div className="map">
+        <img ref={mapImg} className="map-background" src={map}></img>
+        {mapDots.map((dot) => (
+          <MapImageDot
+            openID={openPic}
+            key={dot.url}
+            percent={dot.percent}
+            X={dot.X}
+            Y={dot.Y}
+            url={dot.url}
+            onClick={() => onClickHandlerDots(dot.url)}
+          />
+        ))}
+        <svg className="svg-container" viewBox={`0 0 ${700.549 * scale} ${3652.86 * scale}`}>
 
-        <path
-          className="map-path"
-          ref={trail}
-          transform="translate(-36,-20)"
-          stroke="green"
-          fill="none"
-          strokeWidth="0"
-          d={mappify.ATPath}
-        ></path>
-      </svg>
+          <path
+            className="map-path"
+            ref={trail}
+            transform="translate(-36,-20)"
+            stroke="green"
+            fill="none"
+            strokeWidth="0"
+            d={mappify.ATPath}
+          ></path>
+        </svg>
+      </div>
     </div>
   );
 }

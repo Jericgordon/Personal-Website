@@ -1,6 +1,13 @@
+.map-padding {
+  padding: 5%;
+  width: 100%vw;
+  padding: 5%;
+}
+
 .map {
   position: relative;
-  width: 100vw;
+  width: 100%;
+
 }
 
 .map-background {
