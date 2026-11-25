@@ -22,3 +22,14 @@
   transition: 0.2s ease;
   transform: translate(-50%, -50%) scale(2);
 }
+
+
+
+.image-container {
+  overflow: visible;
+  display: inline-flex;
+  width: 1px;
+  height: 1px;
+  z-index: 3;
+  border: 2px solid grey;
+}

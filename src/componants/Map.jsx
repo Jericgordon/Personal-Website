@@ -2,7 +2,7 @@ import React from "react";
 
 import map from "../resources/APPA_Map-1.png";
 import mappify from "../modules/mappify";
-import MapImageDot from "./MapImageDot";
+import MapImageDot from "./MapImageDot.tsx";
 import { useRef, useEffect, useState } from "react";
 import "../css/Map.css"
 
