@@ -9,14 +9,15 @@ import "../css/Map.css"
 export default function Map({
   data,
 }) {
+
   const [openPic,setOpenPic] = useState(() => -1)
-  const [mapDots, setMapDots] = useState([]);
+
   const mapImg = useRef(null);
   const trail = useRef(null);
   //console.log("Starting Map componant for url", url);
 
   //convert the data in the JSON to real things on the page
-  const processJson = (json) => {
+  function processJson (json) {
     const convertertedCooodinates = json.map((data) => {
       const onMap = {};
       const length = trail.current.getTotalLength();
@@ -30,12 +31,9 @@ export default function Map({
       onMap.percent = data.percent;
       return onMap;
     });
-    setMapDots(convertertedCooodinates);
+    return convertertedCooodinates;
   };
-  //getAPIitems from URL
-  useEffect(() => {
-    processJson(data)
-  }, [data]);
+  const [mapDots, setMapDots] = useState(processJson(data));
 
   function onClickHandlerDots(url) {
     if (openPic === url) {
