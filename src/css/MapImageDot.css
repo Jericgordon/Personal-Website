@@ -24,12 +24,3 @@
 }
 
 
-
-.image-container {
-  overflow: visible;
-  display: inline-flex;
-  width: 1px;
-  height: 1px;
-  z-index: 3;
-  border: 2px solid grey;
-}

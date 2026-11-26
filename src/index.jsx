@@ -5,7 +5,7 @@ import ReactDOM from 'react-dom/client';
 import HomePage from "./pages/HomePage.jsx";
 import Projects from './pages/Projects.jsx';
 
-const ATPage = React.lazy(() => import("./pages/AppalachianTrailPage.jsx"))
+const ATPage = React.lazy(() => import("./pages/AppalachianTrailPage.tsx"))
 const BlogPost = React.lazy(() => import("./pages/BlogPost.jsx"))
 const Hdg = React.lazy(() => import('./pages/Blogposts/Hdg.jsx'))
 const Minecraft = React.lazy(() => import('./pages/Blogposts/Minecraft.jsx'))
