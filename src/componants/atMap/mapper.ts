@@ -1,3 +1,4 @@
+import { geoAzimuthalEqualArea } from "d3-geo";
 import type { Coordinates, TrekMap,Place, MapDot} from "./types.ts";
 import { Projection } from "./types.ts";
 
@@ -29,22 +30,20 @@ function lambertImageCoordinates(trek: TrekMap) {
     throw new TypeError("Lambert azimuthal equal-area requires a projection center and all four corners");
   }
 
-  const radians = Math.PI / 180;
-  const sinCenter = Math.sin(projectionCenter.latitude * radians);
-  const cosCenter = Math.cos(projectionCenter.latitude * radians);
-  const centerLongitude = projectionCenter.longitude;
+  const toLambert = geoAzimuthalEqualArea()
+    .rotate([-projectionCenter.longitude, -projectionCenter.latitude])
+    .scale(1)
+    .translate([0, 0])
+    .reflectY(true);
+
   function project({ latitude, longitude }: Coordinates) {
-    const angle = latitude * radians;
-    const deltaLongitude = (longitude - centerLongitude) * radians;
-    const sinLatitude = Math.sin(angle);
-    const cosLatitude = Math.cos(angle);
-    const scale = Math.sqrt(2 / (
-      1 + sinCenter * sinLatitude + cosCenter * cosLatitude * Math.cos(deltaLongitude)
-    ));
-    return {
-      x: scale * cosLatitude * Math.sin(deltaLongitude),
-      y: scale * (cosCenter * sinLatitude - sinCenter * cosLatitude * Math.cos(deltaLongitude)),
-    };
+    const point = toLambert([longitude, latitude]);
+    if (!point) {
+      throw new RangeError("Coordinate cannot be projected");
+    }
+
+    const [x, y] = point;
+    return { x, y };
   }
 
   const origin = project(topLeft);
