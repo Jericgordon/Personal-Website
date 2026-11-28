@@ -19,7 +19,8 @@ export default function Map(
   const mapDots = useMemo(() => {
     const mapper = new TrekMapper(
       {
-        projection: Projection.Test,
+        projection: Projection.LambertAzimuthalEqualArea,
+        projectionCenter: { latitude: 36.43, longitude: -74.45 },
         topLeft: { latitude: 47.12, longitude: -69.65 },
         topRight: { latitude: 44.67, longitude: -66.77 },
         bottomLeft: { latitude: 34.76, longitude: -85.91 },
@@ -31,8 +32,8 @@ export default function Map(
     return data.map((oldPlace) => {
       const place: Place = {
         url: oldPlace.url,
-        latitude: oldPlace.lot,
-        longetude: oldPlace.lat,
+        latitude: oldPlace.lat,
+        longetude: oldPlace.lot,
       };
 
       return mapper.translate(place);
