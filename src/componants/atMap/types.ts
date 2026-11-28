@@ -23,10 +23,11 @@ export interface LegacyPlace {
 export enum Projection {
   //Map projections available for selection
   Mercator,
-  Test
+  Test,
+  LambertAzimuthalEqualArea
 }
 
-interface Coordinates {
+export interface Coordinates {
   latitude: number;
   longitude: number;
 }
@@ -34,6 +35,7 @@ interface Coordinates {
 export interface TrekMap {
   //Data required to define the edges of an image, needed for place assignment
   projection: Projection;
+  projectionCenter?: Coordinates;
   topLeft: Coordinates;
   topRight?: Coordinates;
   bottomRight: Coordinates;
