@@ -26,11 +26,16 @@ export enum Projection {
   Test
 }
 
+interface Coordinates {
+  latitude: number;
+  longitude: number;
+}
+
 export interface TrekMap {
   //Data required to define the edges of an image, needed for place assignment
   projection: Projection;
-  topLeft: number; //top left geographic coordinates of the map
-  topRight?: number; //top right geographic coordinates of the map
-  bottomRight: number; //bottom right geographic coordinates of the map
-  bottomLeft?: number; //bottom left geographic coordinates of the map
+  topLeft: Coordinates;
+  topRight?: Coordinates;
+  bottomRight: Coordinates;
+  bottomLeft?: Coordinates;
 }

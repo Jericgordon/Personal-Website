@@ -20,8 +20,10 @@ export default function Map(
     const mapper = new TrekMapper(
       {
         projection: Projection.Test,
-        topLeft: 0,
-        bottomRight: 0,
+        topLeft: { latitude: 47.12, longitude: -69.65 },
+        topRight: { latitude: 44.67, longitude: -66.77 },
+        bottomLeft: { latitude: 34.76, longitude: -85.91 },
+        bottomRight: { latitude: 32.67, longitude: -83.06 },
       },
       { hight: 10, width: 10 }
     );
